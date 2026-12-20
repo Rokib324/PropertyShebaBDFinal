@@ -13,7 +13,7 @@ const geistMono = Geist_Mono({
 
 export const metadata = {
   title: "Property Sheba BD",
-  description: "Property Sheba Bd is a trusted digital platform designed to connect Bangladeshi property owners with reliable clients, By simplifying communication and streamlining processes, we ensure hassle-free management of apartments, offices, and land properties.",
+  description: "Property Sheba Bd is a trusted digital platform designed to connect Bangladeshi property owners with reliable clients. By simplifying communication and streamlining processes, we ensure hassle-free management of land, apartments, interiors, commercial spaces, and rental properties.",
 };
 
 export default function RootLayout({ children }) {

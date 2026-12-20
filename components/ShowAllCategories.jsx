@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
 import axios from 'axios';
+import { normalizeImageUrl } from '@/lib/utils/imageUtils';
 
 const ShowAllCategories = () => {
   const [categories, setCategories] = useState([]);
@@ -86,7 +87,7 @@ const ShowAllCategories = () => {
                     {/* Category Image */}
                     <div className="relative h-64 w-full">
                       <Image
-                        src={category.image || "/int1.jpg"}
+                        src={normalizeImageUrl(category.image)}
                         alt={category.name}
                         fill
                         className="object-cover"

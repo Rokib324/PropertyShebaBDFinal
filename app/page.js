@@ -4,31 +4,32 @@ import Categories from "@/components/Category";
 import LandCard from "@/components/LandCard";
 import ShowAllCategories from "@/components/ShowAllCategories";
 import Footer from "@/components/Footer";
-import RealEstate from "@/components/RealEstate";
+import Apartment from "@/components/Apartment";
 import Interior from "@/components/Interior";
-import Marble from "@/components/Marble";
+import CommercialSpace from "@/components/CommercialSpace";
 import WhyUs from "@/components/WhyUs";
-import Sanitary from "@/components/Sanitary";
+import Rent from "@/components/Rent";
+
 export default function Home() {
   return (
     <div>
       <Navbar />
       <HeroSlider />
       <Categories />
-      <section id="real-estate">
-        <RealEstate />
-      </section>
       <section id="land">
         <LandCard />
+      </section>
+      <section id="apartment">
+        <Apartment />
       </section>
       <section id="interior">
         <Interior />
       </section>
-      <section id="marble">
-        <Marble />
+      <section id="commercial-space">
+        <CommercialSpace />
       </section>
-      <section id="sanitary">
-        <Sanitary />
+      <section id="rent">
+        <Rent />
       </section>
       <ShowAllCategories />
       <WhyUs />

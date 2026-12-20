@@ -5,6 +5,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import axios from 'axios';
+import { normalizeImageUrl } from '@/lib/utils/imageUtils';
 import { 
   FaChevronDown, 
   FaFacebookF, 
@@ -18,6 +19,14 @@ import {
 } from 'react-icons/fa';
 import { CiHeart, CiUser } from 'react-icons/ci';
 import { LiaBarsSolid, LiaShoppingBagSolid } from 'react-icons/lia';
+
+const NAV_CATEGORIES = [
+  { label: 'Land', sectionId: 'land' },
+  { label: 'Apartment', sectionId: 'apartment' },
+  { label: 'Interior', sectionId: 'interior' },
+  { label: 'Commercial Space', sectionId: 'commercial-space' },
+  { label: 'Rent', sectionId: 'rent' },
+];
 
 const Navbar = () => {
   const router = useRouter();
@@ -284,41 +293,16 @@ const Navbar = () => {
                 {isMobileMenuOpen && (
                   <div className="absolute top-full right-0 mt-2 w-48 bg-white border border-gray-200 rounded-md shadow-lg z-50">
                     <div className="py-2">
-                      <a
-                        href="#land"
-                        className="block px-4 py-2 text-sm text-gray-700 hover:bg-red-50 hover:text-red-600 transition-colors cursor-pointer"
-                        onClick={(e) => handleCategoryClick(e, 'land')}
-                      >
-                        Land
-                      </a>
-                      <a
-                        href="#real-estate"
-                        className="block px-4 py-2 text-sm text-gray-700 hover:bg-red-50 hover:text-red-600 transition-colors cursor-pointer"
-                        onClick={(e) => handleCategoryClick(e, 'real-estate')}
-                      >
-                        Real Estate
-                      </a>
-                      <a
-                        href="#interior"
-                        className="block px-4 py-2 text-sm text-gray-700 hover:bg-red-50 hover:text-red-600 transition-colors cursor-pointer"
-                        onClick={(e) => handleCategoryClick(e, 'interior')}
-                      >
-                        Interior
-                      </a>
-                      <a
-                        href="#marble"
-                        className="block px-4 py-2 text-sm text-gray-700 hover:bg-red-50 hover:text-red-600 transition-colors cursor-pointer"
-                        onClick={(e) => handleCategoryClick(e, 'marble')}
-                      >
-                        Marble
-                      </a>
-                      <a
-                        href="#sanitary"
-                        className="block px-4 py-2 text-sm text-gray-700 hover:bg-red-50 hover:text-red-600 transition-colors cursor-pointer"
-                        onClick={(e) => handleCategoryClick(e, 'sanitary')}
-                      >
-                        Sanitary
-                      </a>
+                      {NAV_CATEGORIES.map((category) => (
+                        <a
+                          key={category.sectionId}
+                          href={`#${category.sectionId}`}
+                          className="block px-4 py-2 text-sm text-gray-700 hover:bg-red-50 hover:text-red-600 transition-colors cursor-pointer"
+                          onClick={(e) => handleCategoryClick(e, category.sectionId)}
+                        >
+                          {category.label}
+                        </a>
+                      ))}
                     </div>
                   </div>
                 )}
@@ -371,7 +355,7 @@ const Navbar = () => {
                             >
                               <div className="relative w-12 h-12 shrink-0 rounded overflow-hidden bg-gray-100">
                                 <Image
-                                  src={item.image || '/land1.jpg'}
+                                  src={normalizeImageUrl(item.image)}
                                   alt={item.name}
                                   fill
                                   className="object-cover"
@@ -408,7 +392,7 @@ const Navbar = () => {
                       </>
                     ) : (
                       <div className="p-4 text-center text-gray-500">
-                        <p className="text-sm">No results found for "{searchQuery}"</p>
+                        <p className="text-sm">No results found for &ldquo;{searchQuery}&rdquo;</p>
                         <p className="text-xs mt-1">Try different keywords</p>
                       </div>
                     )}
@@ -444,43 +428,18 @@ const Navbar = () => {
             </div>
 
             {/* Desktop Categories - Section-like appearance */}
-            <div className="flex items-center justify-center flex-1 px-6">
-              <div className="flex items-center justify-center space-x-2 lg:space-x-3 rounded-lg px-4 py-1 border border-white/20">
-                <a
-                  href="#land"
-                  onClick={(e) => handleCategoryClick(e, 'land')}
-                  className="text-white text-sm md:text-base font-medium hover:text-red-200 transition-colors px-2 py-1 rounded hover:bg-white/20 whitespace-nowrap"
-                >
-                  Land
-                </a>
-                <a
-                  href="#real-estate"
-                  onClick={(e) => handleCategoryClick(e, 'real-estate')}
-                  className="text-white text-sm md:text-base font-medium hover:text-red-200 transition-colors px-2 py-1 rounded hover:bg-white/20 whitespace-nowrap"
-                >
-                  Real Estate
-                </a>
-                <a
-                  href="#interior"
-                  onClick={(e) => handleCategoryClick(e, 'interior')}
-                  className="text-white text-sm md:text-base font-medium hover:text-red-200 transition-colors px-2 py-1 rounded hover:bg-white/20 whitespace-nowrap"
-                >
-                  Interior
-                </a>
-                <a
-                  href="#marble"
-                  onClick={(e) => handleCategoryClick(e, 'marble')}
-                  className="text-white text-sm md:text-base font-medium hover:text-red-200 transition-colors px-2 py-1 rounded hover:bg-white/20 whitespace-nowrap"
-                >
-                  Marble
-                </a>
-                <a
-                  href="#sanitary"
-                  onClick={(e) => handleCategoryClick(e, 'sanitary')}
-                  className="text-white text-sm md:text-base font-medium hover:text-red-200 transition-colors px-2 py-1 rounded hover:bg-white/20 whitespace-nowrap"
-                >
-                  Sanitary
-                </a>
+            <div className="flex items-center justify-center flex-1 px-4 lg:px-6">
+              <div className="flex items-center justify-center space-x-1 lg:space-x-3 rounded-lg px-3 lg:px-4 py-1 border border-white/20">
+                {NAV_CATEGORIES.map((category) => (
+                  <a
+                    key={category.sectionId}
+                    href={`#${category.sectionId}`}
+                    onClick={(e) => handleCategoryClick(e, category.sectionId)}
+                    className="text-white text-sm md:text-base font-medium hover:text-red-200 transition-colors px-2 py-1 rounded hover:bg-white/20 whitespace-nowrap"
+                  >
+                    {category.label}
+                  </a>
+                ))}
               </div>
             </div>
 
@@ -530,7 +489,7 @@ const Navbar = () => {
                             >
                               <div className="relative w-12 h-12 sm:w-16 sm:h-16 shrink-0 rounded overflow-hidden bg-gray-100">
                                 <Image
-                                  src={item.image || '/land1.jpg'}
+                                  src={normalizeImageUrl(item.image)}
                                   alt={item.name}
                                   fill
                                   className="object-cover"
@@ -567,7 +526,7 @@ const Navbar = () => {
                       </>
                     ) : (
                       <div className="p-4 text-center text-gray-500">
-                        <p className="text-sm">No results found for "{searchQuery}"</p>
+                        <p className="text-sm">No results found for &ldquo;{searchQuery}&rdquo;</p>
                         <p className="text-xs mt-1">Try different keywords</p>
                       </div>
                     )}

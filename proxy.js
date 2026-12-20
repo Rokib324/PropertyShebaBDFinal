@@ -80,10 +80,11 @@ export async function proxy(request) {
   // ── Protect data-write API routes ─────────────────────────────
   const protectedApiRoutes = [
     "/api/property",
+    "/api/apartment",
     "/api/land",
     "/api/interior",
-    "/api/marble",
-    "/api/sanitary",
+    "/api/commercial-space",
+    "/api/rent",
     "/api/slider",
   ];
 
@@ -114,10 +115,11 @@ export const config = {
     "/api/admin/:path*",
     "/api/auth/:path*",
     "/api/property/:path*",
+    "/api/apartment/:path*",
     "/api/land/:path*",
     "/api/interior/:path*",
-    "/api/marble/:path*",
-    "/api/sanitary/:path*",
+    "/api/commercial-space/:path*",
+    "/api/rent/:path*",
     "/api/slider/:path*",
   ],
 };

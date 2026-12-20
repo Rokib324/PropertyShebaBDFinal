@@ -4,9 +4,9 @@ import AdminModel from "@/lib/models/AdminModel";
 import AddCategoryModel from "@/lib/models/AddCategoriesModel";
 import InterirorModel from "@/lib/models/InterirorModel";
 import LandModel from "@/lib/models/LandModel";
-import MarbleModel from "@/lib/models/MarbleModel";
+import CommercialSpaceModel from "@/lib/models/CommercialSpaceModel";
 import PropertyModel from "@/lib/models/PropertyModel";
-import SanitaryModel from "@/lib/models/SanitaryModel";
+import RentModel from "@/lib/models/RentModel";
 import SliderModel from "@/lib/models/SliderModel";
 
 /**
@@ -46,10 +46,10 @@ export async function GET(request) {
       sliders,
       categories,
       lands,
-      properties,
+      apartments,
       interiors,
-      marbles,
-      sanitaries,
+      commercialSpaces,
+      rents,
       admins,
     ] = await Promise.all([
       SliderModel.countDocuments(),
@@ -57,8 +57,8 @@ export async function GET(request) {
       LandModel.countDocuments(),
       PropertyModel.countDocuments(),
       InterirorModel.countDocuments(),
-      MarbleModel.countDocuments(),
-      SanitaryModel.countDocuments(),
+      CommercialSpaceModel.countDocuments(),
+      RentModel.countDocuments(),
       AdminModel.countDocuments(),
     ]);
 
@@ -79,10 +79,10 @@ export async function GET(request) {
           sliders,
           categories,
           lands,
-          properties,
+          apartments,
           interiors,
-          marbles,
-          sanitaries,
+          commercialSpaces,
+          rents,
           admins,
         },
       },

@@ -80,7 +80,7 @@ const Categories = () => {
           <Slider {...settings}>
             {categories.map((category) => (
               <div key={category._id} className="px-3 sm:px-4 md:px-5">
-                <Link href={`#${category.title.toLowerCase().replace(/\s+/g, '-')}`} className="block group">
+                <Link href={`#${category.title.trim().toLowerCase().replace(/[^a-z0-9\s-]/g, '').replace(/\s+/g, '-')}`} className="block group">
                   <div className="flex flex-col items-center">
                     {/* Circular Image */}
                     <div className="relative mb-3 sm:mb-4 w-32 h-32 sm:w-36 sm:h-36 md:w-40 md:h-40 lg:w-48 lg:h-48 mx-auto">
